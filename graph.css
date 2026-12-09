@@ -99,7 +99,6 @@
 
 .has-js .bib-filter.js-only:not([hidden]){display:flex!important;width:100%}.bib-filter input{width:100%}
 
-.kg-network[data-nodes-only] :is(.cloud-mist,.cloud-particles) {display:none}
 .readout-copy {display:flex;flex-wrap:wrap;align-items:baseline;min-width:0;gap:.1em .7em}
 .readout-copy [data-cloud-readout-name] {overflow-wrap:anywhere}
 .readout-meta {display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.45em}

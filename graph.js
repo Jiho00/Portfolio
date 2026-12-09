@@ -57,7 +57,7 @@
     const query = finder.querySelector('input');
     const results = finder.querySelector('ul');
     const literature = map.querySelector('[data-literature-toggle]');
-    const nodesOnly = map.querySelector('[data-cloud-nodes-only]');
+    const clusterGlow = map.querySelector('[data-cloud-glow]');
     const visibleCount = map.querySelector('[data-cloud-visible-count]');
     const clusterLabels = new Map(Array.from(map.querySelectorAll('[data-cluster-key] [data-cluster]'), item =>
       [item.dataset.cluster, item.querySelector('[data-cluster-label]').textContent]));
@@ -324,8 +324,8 @@
       if (visibleCount.value !== label) visibleCount.value = label;
       positions = null;
     }
-    function setNodesOnly() { cloud.toggleAttribute('data-nodes-only',nodesOnly.checked); }
-    nodesOnly.addEventListener('change',setNodesOnly);
+    function setClusterGlow() { cloud.toggleAttribute('data-hide-glow',!clusterGlow.checked); }
+    clusterGlow.addEventListener('change',setClusterGlow);
     literature?.addEventListener('change',() => {
       const shown = literature.checked;
       showLiterature(shown);
@@ -524,7 +524,7 @@
     });
     window.addEventListener('hashchange',update);
     window.addEventListener('popstate',update);
-    setNodesOnly();
+    setClusterGlow();
     showLiterature(literature.checked);
     update();
   }

@@ -60,34 +60,16 @@
 [data-cluster="literature"]  { --night-ink: #b6b5c6; --day-ink: #706c7f; }
 [data-cluster] {
   --cluster-ink: var(--night-ink);
-  --dust-shadow: color-mix(in srgb, var(--cluster-ink) 41%, #121527);
-  --dust-mid: color-mix(in srgb, var(--cluster-ink) 69%, #121527);
-  --dust-lit: color-mix(in srgb, var(--cluster-ink) 90%, #121527);
-  --dust-flare: color-mix(in srgb, var(--cluster-ink) 88%, #fff);
+  --cluster-haze: color-mix(in srgb, var(--cluster-ink) 69%, #121527);
 }
 html[data-theme=light] [data-cluster] {
   --cluster-ink: var(--day-ink);
-  --dust-shadow: color-mix(in srgb, var(--cluster-ink) 41%, #f5f3f6);
-  --dust-mid: color-mix(in srgb, var(--cluster-ink) 63%, #f5f3f6);
-  --dust-lit: color-mix(in srgb, var(--cluster-ink) 85%, #f5f3f6);
-  --dust-flare: var(--cluster-ink);
+  --cluster-haze: color-mix(in srgb, var(--cluster-ink) 63%, #f5f3f6);
 }
 
-.kg-network .cloud-mist, .kg-network .cloud-particles, .kg-network .cloud-edges { pointer-events: none; }
-.cloud-haze-ink { stop-color: var(--dust-mid, #a440c9); }
+.kg-network .cloud-mist, .kg-network .cloud-edges { pointer-events: none; }
+.cloud-haze-ink { stop-color: var(--cluster-haze); }
 .cloud-glow-ink { stop-color: var(--cluster-ink); }
-
-.kg-network .cloud-dust, .kg-network .cloud-scatter { fill: none; stroke-linecap: round; }
-.kg-network .cloud-dust { vector-effect: non-scaling-stroke; }
-.kg-network .cloud-scatter { stroke: var(--dust-lit); stroke-width: 5.7; opacity: .74; }
-.kg-network .cloud-depth-0 { stroke: var(--dust-shadow); opacity: .59; }
-.kg-network .cloud-depth-1 { stroke: var(--dust-mid); opacity: .76; }
-.kg-network .cloud-depth-2 { stroke: var(--dust-lit); opacity: .88; }
-.kg-network .cloud-depth-3 { stroke: var(--dust-flare); opacity: .98; }
-.kg-network .cloud-size-0 { stroke-width: var(--grain-small, 1.05px); }
-.kg-network .cloud-size-1 { stroke-width: var(--grain-medium, 1.75px); }
-.kg-network .cloud-size-2 { stroke-width: var(--grain-large, 2.65px); }
-.kg-network-svg--compact { --grain-small: .67px; --grain-medium: 1.08px; --grain-large: 1.68px; }
 
 .kg-network .cloud-edge {
   fill: none;
@@ -116,7 +98,6 @@ html[data-theme=light] [data-cluster] {
 
 .kg-network .cloud-focus-rim { fill: none; stroke: var(--cloud-active); stroke-width: 1.4; opacity: 0; }
 .kg-network[data-cloud-focused] .cloud-mist { opacity: .88; }
-.kg-network[data-cloud-focused] .cloud-particles { opacity: .85; }
 .kg-network .cloud-edge[data-cloud-muted] { opacity: .07; }
 .kg-network .cloud-node[data-cloud-muted] .cloud-core { opacity: .44; }
 .kg-network .cloud-node[data-cloud-muted] .cloud-aura { opacity: .24; }
@@ -137,7 +118,7 @@ html[data-theme=light] [data-cluster] {
 }
 @media (prefers-reduced-motion: no-preference) {
   .kg-network .cloud-focus-rim, .kg-network .cloud-aura, .kg-network .cloud-core,
-  .kg-network .cloud-particles, .kg-network .cloud-edge { transition: opacity .14s ease-out, stroke .14s ease-out; }
+  .kg-network .cloud-edge { transition: opacity .14s ease-out, stroke .14s ease-out; }
 }
 
 html[data-theme=light] .kg-network {
@@ -150,7 +131,6 @@ html[data-theme=light] .kg-network {
   --cloud-citation-line: #8a8098;
   --cloud-glow-opacity: .65;
 }
-html[data-theme=light] .kg-network .cloud-scatter { opacity: .32; }
 
 .kg-network .cloud-reference-edges { pointer-events: none; }
 .kg-network .cloud-edge--citation {
@@ -200,13 +180,13 @@ html[data-theme=light] .kg-network .cloud-scatter { opacity: .32; }
   paint-order: stroke fill;
   opacity: 1;
 }
-.kg-network[data-nodes-only] :is(.cloud-particles,.cloud-mist,.cloud-aura) { display: none; }
+.kg-network[data-hide-glow] :is(.cloud-mist,.cloud-aura) { display: none; }
 .kg-network[data-hide-literature] [data-cloud-literature-layer] { display: none; }
 @media (hover: hover) {
   .kg-network .cloud-reference:hover .cloud-reference-dot { fill: var(--cloud-active); r: 2.4px; opacity: 1; }
 }
 @media (forced-colors: active) {
-  .kg-network .cloud-particles, .kg-network .cloud-mist { opacity: .26; }
+  .kg-network .cloud-mist { opacity: .26; }
   .kg-network .cloud-edge { stroke: GrayText; }
   .kg-network .cloud-core { fill: LinkText !important; }
   .kg-network .cloud-reference-dot { fill: LinkText !important; }
