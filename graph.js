@@ -174,6 +174,20 @@
     function citationDetails(paper, includeTitle) {
       const content = doc.createDocumentFragment();
       if (includeTitle) content.append(element('h3','',paper.title));
+      if (paper.reading) {
+        const reading = paper.reading;
+        content.append(element('p','panel-description',reading.note));
+        const provenance = element('p','citation-meta');
+        provenance.append(reading.level+' · ');
+        const source = originalLink(reading.url,reading.locator);
+        if (source) provenance.append(source);
+        content.append(provenance);
+        if (reading.edition) content.append(element('p','citation-meta',reading.edition));
+        for (const item of reading.related || []) {
+          const link = originalLink(item.url,item.label);
+          if (link) content.append(link);
+        }
+      }
       if (paper.authors) content.append(element('p','citation-meta',paper.authors));
       const journal = [paper.journal,paper.year,paper.volume && 'vol. '+paper.volume,paper.pages].filter(Boolean);
       if (journal.length) content.append(element('p','citation-meta',journal.join(' · ')));
@@ -234,6 +248,10 @@
             const link = element('a','case-link','Browse thesis references');
             link.href = 'literature/index.html#thesis';body.append(link);
           }
+        }
+        for (const item of node.resources || []) {
+          const source = originalLink(item.url,item.label);
+          if (source && !Array.from(body.querySelectorAll('a[href]')).some(a => a.href === source.href)) body.append(source);
         }
         if (node.aliases?.length) {
           const aliases = element('p','citation-meta','Also known as '+[].concat(node.aliases).join(', '));
