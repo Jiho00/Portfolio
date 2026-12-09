@@ -362,12 +362,11 @@
     }
     if ('ResizeObserver' in window) new ResizeObserver(() => {positions = null;}).observe(cloud);
     window.addEventListener('resize',() => {positions = null;});
-    function closestPoint(event) {
-      const hit = event.target.closest('[data-cloud-key]');
-      if (hit) return hit;
+    function nearestAt(clientX,clientY,radius) {
       const b = cloud.getBoundingClientRect();
-      const x = event.clientX-b.x, y = event.clientY-b.y;
-      let best = event.pointerType === 'touch' ? 24 : 16;
+      const x = clientX-b.x, y = clientY-b.y;
+      if (x < 0 || y < 0 || x > b.width || y > b.height) return null;
+      let best = radius;
       let nearest = null;
       visiblePoints();
       const col = Math.floor(x/28), row = Math.floor(y/28);
@@ -379,6 +378,39 @@
       }
       return nearest;
     }
+    function closestPoint(event) {
+      return event.target.closest('[data-cloud-key]') || nearestAt(event.clientX,event.clientY,16);
+    }
+    // Touch browsers can move a compatibility click onto a nearby link. Keep
+    // the original contact position, and use it only if the browser emits a
+    // click after a stationary single-finger gesture. Scrolling remains native.
+    let contact = null, completedTouch = null;
+    const passiveCapture = {passive:true,capture:true};
+    doc.addEventListener('touchstart',event => {
+      completedTouch = null;
+      if (event.touches.length !== 1) {
+        if (contact) contact.moved = true;
+        return;
+      }
+      const touch = event.changedTouches[0];
+      contact = cloud.contains(event.target) ? {id:touch.identifier,x:touch.clientX,y:touch.clientY,moved:false} : null;
+    },passiveCapture);
+    function trackedTouch(event) {
+      return contact && Array.from(event.changedTouches).find(touch=>touch.identifier === contact.id);
+    }
+    doc.addEventListener('touchmove',event => {
+      const touch = trackedTouch(event);
+      if (touch && Math.hypot(touch.clientX-contact.x,touch.clientY-contact.y) > 8) contact.moved = true;
+    },passiveCapture);
+    doc.addEventListener('touchend',event => {
+      const touch = trackedTouch(event);
+      if (!touch) return;
+      const tap = !contact.moved && !event.touches.length && Math.hypot(touch.clientX-contact.x,touch.clientY-contact.y) <= 8;
+      completedTouch = {point:tap ? nearestAt(contact.x,contact.y,24) : null,ended:event.timeStamp};
+      contact = null;
+    },passiveCapture);
+    doc.addEventListener('touchcancel',() => {contact = null;completedTouch = null;},passiveCapture);
+    doc.addEventListener('pointerdown',event => {if (event.pointerType !== 'touch') completedTouch = null;},passiveCapture);
     cloud.addEventListener('keydown',event => {
       const directions = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
       const direction = directions[event.key];
@@ -455,6 +487,13 @@
     doc.addEventListener('pointerdown',e => {if (finder.open && !finder.contains(e.target)) finder.open = false;});
     map.addEventListener('click',event => {
       if (modified(event)) return;
+      if (completedTouch && event.detail > 0 && event.timeStamp-completedTouch.ended < 850) {
+        const point = completedTouch.point;
+        completedTouch = null;
+        event.preventDefault();
+        if (point) activate(keyOf(point),point);
+        return;
+      }
       const a = event.target.closest(selectors) || (cloud.contains(event.target) && closestPoint(event));
       if (a && nodes[keyOf(a)]) {
         event.preventDefault();
