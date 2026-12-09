@@ -1,13 +1,7 @@
 .kg-network {
-  --cloud-cyan: #52f1ff;
-  --cloud-core-ink: #5dedff;
-  --cloud-record-ink: #b1efff;
-  --cloud-method-ink: #e4bbfa;
-  --cloud-topic-ink: #dba0e7;
-  --cloud-thread: #c08dd2;
-  --cloud-strand: #beb2df;
-  --cloud-faint: #9874b1;
-  --cloud-active: #9cfaff;
+  --cloud-thread: #9ca8c0;
+  --cloud-strand: #b7c3df;
+  --cloud-active: #d9e5f3;
   --cloud-literature: #b6aec5;
   --cloud-review-reference: #bda5ba;
   --cloud-shared-reference: #c3bad5;
@@ -52,17 +46,36 @@
   }
 }
 
-.cloud-amethyst { --dust-shadow: #6734a4; --dust-mid: #9147d5; --dust-lit: #bd5df0; --dust-flare: #df98ff; }
-.cloud-violet { --dust-shadow: #5933a5; --dust-mid: #8844d4; --dust-lit: #b665fc; --dust-flare: #dcadff; }
-.cloud-orchid { --dust-shadow: #74369f; --dust-mid: #a444d1; --dust-lit: #d169ed; --dust-flare: #f3a5fc; }
-.cloud-lavender { --dust-shadow: #673aae; --dust-mid: #9655dd; --dust-lit: #c079fc; --dust-flare: #e7b5ff; }
-.cloud-rose { --dust-shadow: #902b73; --dust-mid: #b93b92; --dust-lit: #ed59b8; --dust-flare: #ffacd9; }
-.cloud-fuchsia { --dust-shadow: #8e2b77; --dust-mid: #c23b97; --dust-lit: #ef5bbb; --dust-flare: #ffabd9; }
-.cloud-magenta { --dust-shadow: #842363; --dust-mid: #bd308c; --dust-lit: #f151b2; --dust-flare: #ff9ece; }
+/* Cluster hue follows the spatial group. Disciplines are recorded separately
+   on each project; references use a quiet neutral outside the nine groups. */
+[data-cluster="assembly"]    { --night-ink: #bb93ff; --day-ink: #7448a1; }
+[data-cluster="instruments"] { --night-ink: #55d9c0; --day-ink: #08786b; }
+[data-cluster="elongin"]     { --night-ink: #ff9380; --day-ink: #b44837; }
+[data-cluster="cells"]       { --night-ink: #91d77d; --day-ink: #487832; }
+[data-cluster="data"]        { --night-ink: #65cbfa; --day-ink: #156e9e; }
+[data-cluster="software"]    { --night-ink: #859dff; --day-ink: #4c5fae; }
+[data-cluster="design"]      { --night-ink: #f582bc; --day-ink: #a63770; }
+[data-cluster="ventures"]    { --night-ink: #ffc16b; --day-ink: #935c11; }
+[data-cluster="languages"]   { --night-ink: #d9da76; --day-ink: #74741b; }
+[data-cluster="literature"]  { --night-ink: #b6b5c6; --day-ink: #706c7f; }
+[data-cluster] {
+  --cluster-ink: var(--night-ink);
+  --dust-shadow: color-mix(in srgb, var(--cluster-ink) 41%, #121527);
+  --dust-mid: color-mix(in srgb, var(--cluster-ink) 69%, #121527);
+  --dust-lit: color-mix(in srgb, var(--cluster-ink) 90%, #121527);
+  --dust-flare: color-mix(in srgb, var(--cluster-ink) 88%, #fff);
+}
+html[data-theme=light] [data-cluster] {
+  --cluster-ink: var(--day-ink);
+  --dust-shadow: color-mix(in srgb, var(--cluster-ink) 41%, #f5f3f6);
+  --dust-mid: color-mix(in srgb, var(--cluster-ink) 63%, #f5f3f6);
+  --dust-lit: color-mix(in srgb, var(--cluster-ink) 85%, #f5f3f6);
+  --dust-flare: var(--cluster-ink);
+}
 
 .kg-network .cloud-mist, .kg-network .cloud-particles, .kg-network .cloud-edges { pointer-events: none; }
 .cloud-haze-ink { stop-color: var(--dust-mid, #a440c9); }
-.cloud-cyan-stop { stop-color: var(--cloud-cyan); }
+.cloud-glow-ink { stop-color: var(--cluster-ink); }
 
 .kg-network .cloud-dust, .kg-network .cloud-scatter { fill: none; stroke-linecap: round; }
 .kg-network .cloud-dust { vector-effect: non-scaling-stroke; }
@@ -83,18 +96,21 @@
   opacity: calc(.25 * var(--cloud-thread-density, 1));
 }
 .kg-network .cloud-edge--span { stroke: var(--cloud-strand); stroke-width: .95; opacity: calc(.37 * var(--cloud-thread-density, 1)); }
-.kg-network .cloud-edge--within { stroke: var(--cloud-faint); stroke-width: .63; opacity: calc(.26 * var(--cloud-thread-density, 1)); }
+.kg-network .cloud-edge--within { stroke: var(--cluster-ink); stroke-width: .63; opacity: calc(.26 * var(--cloud-thread-density, 1)); }
 
 .kg-network .cloud-node { outline: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .kg-network .cloud-hit { fill: transparent; stroke: none; pointer-events: all; }
 .kg-network .cloud-node circle { pointer-events: none; }
 .kg-network .cloud-aura { opacity: 0; }
-.kg-network .cloud-core { fill: var(--cloud-topic-ink); opacity: .84; }
-.kg-network .cloud-node--method .cloud-core { fill: var(--cloud-method-ink); opacity: .97; }
-.kg-network .cloud-node--record .cloud-core { fill: var(--cloud-record-ink); opacity: 1; }
+.kg-network .cloud-core {
+  fill: var(--cluster-ink);
+  stroke: var(--kg-bg);
+  stroke-width: .44;
+  paint-order: stroke fill;
+}
 .kg-network .cloud-node--record .cloud-aura { opacity: .46; }
 .kg-network .cloud-node--core .cloud-core,
-.kg-network .cloud-node--small-core .cloud-core { fill: var(--cloud-core-ink); opacity: 1; }
+.kg-network .cloud-node--small-core .cloud-core { fill: var(--cluster-ink); opacity: 1; stroke-width: 1.1; }
 .kg-network .cloud-node--core .cloud-aura,
 .kg-network .cloud-node--small-core .cloud-aura { opacity: var(--cloud-glow-opacity); }
 
@@ -109,15 +125,15 @@
   stroke-width: 1.55;
   opacity: .93;
 }
-.kg-network .cloud-node[data-cloud-neighbor] .cloud-core { fill: var(--cloud-active); opacity: 1; }
+.kg-network .cloud-node[data-cloud-neighbor] .cloud-core { fill: var(--cluster-ink); opacity: 1; }
 .kg-network .cloud-node[data-cloud-neighbor] .cloud-focus-rim { opacity: .72; stroke-width: .85; }
 .kg-network .cloud-node:is([data-cloud-active],[aria-current=true],:focus-visible,[data-cloud-preview]) .cloud-aura { opacity: 1; }
-.kg-network .cloud-node:is([data-cloud-active],[aria-current=true],:focus-visible,[data-cloud-preview]) .cloud-core { fill: var(--cloud-active); opacity: 1; }
+.kg-network .cloud-node:is([data-cloud-active],[aria-current=true],:focus-visible,[data-cloud-preview]) .cloud-core { fill: var(--cluster-ink); opacity: 1; }
 .kg-network .cloud-node:is([data-cloud-active],[aria-current=true],:focus-visible,[data-cloud-preview]) .cloud-focus-rim { opacity: 1; }
 .kg-network .cloud-node:focus-visible .cloud-focus-rim { stroke-width: 2; }
 @media (hover: hover) {
   .kg-network .cloud-node:hover .cloud-focus-rim, .kg-network .cloud-node:hover .cloud-aura { opacity: .88; }
-  .kg-network .cloud-node:hover .cloud-core { fill: var(--cloud-active); opacity: 1; }
+  .kg-network .cloud-node:hover .cloud-core { fill: var(--cluster-ink); opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .kg-network .cloud-focus-rim, .kg-network .cloud-aura, .kg-network .cloud-core,
@@ -125,29 +141,14 @@
 }
 
 html[data-theme=light] .kg-network {
-  --cloud-cyan: #13a9c0;
-  --cloud-core-ink: #007e95;
-  --cloud-record-ink: #007d8b;
-  --cloud-method-ink: #78328a;
-  --cloud-topic-ink: #994080;
-  --cloud-thread: #854185;
-  --cloud-strand: #674f89;
-  --cloud-faint: #977899;
-  --cloud-active: #006b80;
+  --cloud-thread: #697489;
+  --cloud-strand: #4e617c;
+  --cloud-active: #303950;
   --cloud-literature: #70647d;
   --cloud-review-reference: #806679;
   --cloud-shared-reference: #65506e;
   --cloud-citation-line: #8a8098;
   --cloud-glow-opacity: .65;
-}
-html[data-theme=light] .cloud-amethyst, html[data-theme=light] .cloud-violet, html[data-theme=light] .cloud-lavender {
-  --dust-shadow: #ab8aca; --dust-mid: #9865c8; --dust-lit: #8e4dc2; --dust-flare: #6d27a1;
-}
-html[data-theme=light] .cloud-orchid {
-  --dust-shadow: #bb8ac6; --dust-mid: #a961bd; --dust-lit: #9c40b4; --dust-flare: #802795;
-}
-html[data-theme=light] .cloud-rose, html[data-theme=light] .cloud-fuchsia, html[data-theme=light] .cloud-magenta {
-  --dust-shadow: #d591ad; --dust-mid: #c56896; --dust-lit: #c34d8b; --dust-flare: #a32871;
 }
 html[data-theme=light] .kg-network .cloud-scatter { opacity: .32; }
 
@@ -199,6 +200,7 @@ html[data-theme=light] .kg-network .cloud-scatter { opacity: .32; }
   paint-order: stroke fill;
   opacity: 1;
 }
+.kg-network[data-nodes-only] :is(.cloud-particles,.cloud-mist,.cloud-aura) { display: none; }
 .kg-network[data-hide-literature] [data-cloud-literature-layer] { display: none; }
 @media (hover: hover) {
   .kg-network .cloud-reference:hover .cloud-reference-dot { fill: var(--cloud-active); r: 2.4px; opacity: 1; }

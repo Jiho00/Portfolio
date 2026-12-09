@@ -49,6 +49,7 @@
     const readout = map.querySelector('[data-cloud-readout]');
     const readoutName = readout.querySelector('[data-cloud-readout-name]');
     const readoutKind = readout.querySelector('[data-cloud-readout-kind]');
+    const readoutCluster = readout.querySelector('[data-cloud-readout-cluster]');
     const readoutDetails = readout.querySelector('[data-lens-detail]');
     const idleLabel = readoutName.textContent;
     const mapTitle = doc.getElementById('map-title');
@@ -56,6 +57,11 @@
     const query = finder.querySelector('input');
     const results = finder.querySelector('ul');
     const literature = map.querySelector('[data-literature-toggle]');
+    const nodesOnly = map.querySelector('[data-cloud-nodes-only]');
+    const visibleCount = map.querySelector('[data-cloud-visible-count]');
+    const clusterLabels = new Map(Array.from(map.querySelectorAll('[data-cluster-key] [data-cluster]'), item =>
+      [item.dataset.cluster, item.querySelector('[data-cluster-label]').textContent]));
+    clusterLabels.set('literature',doc.getElementById('cloud-cluster-name-literature').textContent);
     const kinds = ['field','project','skill','method','topic','protein','publication','reference'];
     const selectors = kinds.map(type => `a[data-net-${type}]`).join(',');
     let selected = '';
@@ -72,7 +78,9 @@
     for (const point of points) {
       appendTo(pointsFor,point.dataset.cloudKey,point);
       point.setAttribute('tabindex','-1');
+      if (clusterLabels.has(point.dataset.cluster)) point.setAttribute('aria-describedby','cloud-cluster-name-'+point.dataset.cluster);
     }
+    const coreCount = Array.from(pointsFor.values()).filter(([point]) => !point.hasAttribute('data-cloud-literature')).length;
     for (const edge of edges) {
       appendTo(edgesFor,edge.dataset.cloudFrom,edge);
       appendTo(edgesFor,edge.dataset.cloudTo,edge);
@@ -239,9 +247,15 @@
       for (const a of body.querySelectorAll('[data-net-project]')) appendTo(panelLinks,keyOf(a),a);
     }
     function paint() {
-      const current = nodes[preview] || nodes[selected];
+      const shownKey = preview || selected;
+      const current = nodes[shownKey];
+      const cluster = pointsFor.get(shownKey)?.[0].dataset.cluster;
       readoutName.textContent = current?.label || idleLabel;
       readoutKind.textContent = current ? current.kind : '';
+      readoutCluster.textContent = clusterLabels.get(cluster) || '';
+      readoutCluster.hidden = !readoutCluster.textContent;
+      if (cluster) readout.dataset.cluster = cluster;
+      else delete readout.dataset.cluster;
       readout.dataset.field = current?.field || '';
       readout.toggleAttribute('data-named',!!current);
       readoutDetails.hidden = !selected || (!!preview && selected !== preview);
@@ -306,8 +320,12 @@
     function showLiterature(shown) {
       if (literature) literature.checked = shown;
       cloud.toggleAttribute('data-hide-literature',!shown);
+      const label = (shown ? pointsFor.size : coreCount)+' nodes shown';
+      if (visibleCount.value !== label) visibleCount.value = label;
       positions = null;
     }
+    function setNodesOnly() { cloud.toggleAttribute('data-nodes-only',nodesOnly.checked); }
+    nodesOnly.addEventListener('change',setNodesOnly);
     literature?.addEventListener('change',() => {
       const shown = literature.checked;
       showLiterature(shown);
@@ -506,6 +524,8 @@
     });
     window.addEventListener('hashchange',update);
     window.addEventListener('popstate',update);
+    setNodesOnly();
+    showLiterature(literature.checked);
     update();
   }
 

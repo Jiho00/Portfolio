@@ -22,6 +22,7 @@
 .map-inspector [data-field='computing'] { --mi-accent: var(--mi-computing); }
 .map-inspector [data-field='art'] { --mi-accent: var(--mi-art); }
 .map-inspector [data-field='ventures'] { --mi-accent: var(--mi-ventures); }
+.map-inspector [data-cluster] { --mi-accent: var(--cluster-ink); }
 .map-inspector:focus { outline: none; }
 .map-inspector:focus-visible .mi-header h2 {
   text-decoration: underline;
