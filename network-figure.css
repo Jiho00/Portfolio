@@ -1,0 +1,146 @@
+.kg-network {
+  --kg-figure-surface: var(--kg-bg, Canvas);
+  --kg-figure-ink: var(--kg-text, CanvasText);
+  --kg-figure-muted: var(--kg-dim, var(--kg-figure-ink));
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+  width: 100%;
+  color: var(--kg-figure-ink);
+}
+
+.kg-network [data-net-tone="science"] { --kg-node-tone: var(--kg-science, SeaGreen); }
+.kg-network [data-net-tone="computing"] { --kg-node-tone: var(--kg-computing, SteelBlue); }
+.kg-network [data-net-tone="art"] { --kg-node-tone: var(--kg-art, IndianRed); }
+.kg-network [data-net-tone="ventures"] { --kg-node-tone: var(--kg-ventures, DarkGoldenrod); }
+
+.kg-network-svg {
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  isolation: isolate;
+  font-family: var(--sans, 'IBM Plex Sans', sans-serif);
+}
+
+.kg-network-svg--wide { display: block; }
+.kg-network-svg--compact { display: none; }
+
+@container (max-width: 650px) {
+  .kg-network-svg--wide { display: none; }
+  .kg-network-svg--compact { display: block; max-width: 510px; }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 700px) {
+    .kg-network-svg--wide { display: none; }
+    .kg-network-svg--compact { display: block; max-width: 510px; }
+  }
+}
+
+.kg-network .kg-line {
+  fill: none;
+  stroke: var(--kg-node-tone, var(--kg-figure-muted));
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  opacity: .31;
+  pointer-events: none;
+}
+
+.kg-network .kg-line--primary { stroke-width: 1.55; opacity: .69; }
+.kg-network .kg-line--project-project { stroke: var(--kg-figure-muted); stroke-dasharray: 1 5; opacity: .56; }
+.kg-network .kg-line--method { stroke-width: 1; opacity: .55; }
+.kg-network .kg-line--skill, .kg-network .kg-line--skill-method { stroke-width: 1.1; stroke-dasharray: 4 3; opacity: .68; }
+.kg-network .kg-line--reference { stroke: var(--kg-figure-muted); stroke-dasharray: 4 3; opacity: .47; }
+
+.kg-network .kg-node {
+  color: var(--kg-node-tone, var(--kg-figure-muted));
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kg-network .kg-hit { fill: transparent; stroke: none; }
+.kg-network .kg-focus { fill: none; stroke: currentColor; stroke-width: 1.7; opacity: 0; pointer-events: none; }
+.kg-network .kg-field-core { fill: currentColor; }
+.kg-network .kg-field-orbit { stroke: currentColor; stroke-width: 1; fill: var(--kg-figure-surface); }
+.kg-network .kg-project-core { fill: currentColor; stroke: var(--kg-figure-surface); stroke-width: 1.6; }
+.kg-network .kg-project-arc { fill: none; stroke: var(--kg-node-tone); stroke-width: 1.6; }
+.kg-network .kg-method-core, .kg-network .kg-skill-core, .kg-network .kg-cv-core {
+  fill: var(--kg-figure-surface);
+  stroke: currentColor;
+  stroke-width: 1.45;
+}
+
+.kg-network .kg-label {
+  fill: var(--kg-figure-ink);
+  stroke: var(--kg-figure-surface);
+  stroke-width: 4.5;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  pointer-events: bounding-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.kg-network .kg-label--field {
+  fill: color-mix(in srgb, currentColor 72%, var(--kg-figure-ink));
+  font-family: var(--serif, 'Instrument Serif', Georgia, serif);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -.027em;
+}
+
+.kg-network .kg-label--project { font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
+.kg-network .kg-subtitle { font-size: .84em; font-weight: 400; letter-spacing: -.012em; }
+.kg-network .kg-label--skill { font-size: 13.4px; font-weight: 500; }
+.kg-network .kg-label--method, .kg-network .kg-label--cv { font-size: 13px; font-weight: 400; }
+.kg-network .kg-label--method, .kg-network .kg-label--skill, .kg-network .kg-label--cv {
+  fill: var(--kg-figure-muted);
+  letter-spacing: -.012em;
+  stroke-width: 3.7;
+}
+.kg-network .kg-node[data-net-shared] .kg-label--method {
+  fill: color-mix(in srgb, currentColor 58%, var(--kg-figure-ink));
+  font-weight: 500;
+}
+
+.kg-network [data-net-detail] { display: none; }
+.kg-network-svg:has(.kg-node[data-net-selected]) [data-net-detail="selection"]:not([data-net-muted]),
+.kg-network-svg:has(a[data-net-skill="instruments"][data-net-selected], a[data-net-detail="instruments"][data-net-selected], a[data-net-project][data-net-selected])
+  [data-net-detail="instruments"]:not([data-net-muted]) { display: inline; }
+.kg-network-svg:has(a[data-net-skill="instruments"][data-net-selected], a[data-net-detail="instruments"][data-net-selected])
+  .kg-node[data-net-muted] .kg-label { visibility: hidden; }
+
+.kg-network-svg--compact .kg-label--field { font-size: 20.5px; }
+.kg-network-svg--compact .kg-label--project { font-size: 13.8px; }
+.kg-network-svg--compact .kg-label--method, .kg-network-svg--compact .kg-label--skill,
+.kg-network-svg--compact .kg-label--cv { font-size: 11.4px; }
+.kg-network-svg--compact .kg-label { stroke-width: 3.5; }
+.kg-network-svg--compact .kg-line { stroke-width: .9; }
+.kg-network-svg--compact .kg-line--primary { stroke-width: 1.2; }
+
+.kg-network [data-net-muted]:not([data-net-muted="false"]) { opacity: .2; }
+.kg-network .kg-line[data-net-muted]:not([data-net-muted="false"]) { opacity: .055; }
+.kg-network .kg-line[data-net-selected]:not([data-net-selected="false"]) { opacity: .95; stroke-width: 2; }
+.kg-network .kg-node:is(:focus-visible, [data-net-selected]:not([data-net-selected="false"])) { opacity: 1; }
+.kg-network .kg-node:is(:focus-visible, [data-net-selected]:not([data-net-selected="false"])) .kg-focus { opacity: 1; }
+.kg-network .kg-node:focus-visible .kg-label { text-decoration: underline; text-underline-offset: .15em; }
+
+@media (hover: hover) {
+  .kg-network .kg-node:hover { opacity: 1; }
+  .kg-network .kg-node:hover .kg-focus { opacity: .7; }
+  .kg-network .kg-node:hover .kg-label { fill: currentColor; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kg-network .kg-node, .kg-network .kg-line, .kg-network .kg-focus { transition: opacity .17s ease-out; }
+}
+
+@media (forced-colors: active) {
+  .kg-network .kg-line, .kg-network .kg-field-orbit, .kg-network .kg-focus,
+  .kg-network .kg-project-arc, .kg-network .kg-method-core, .kg-network .kg-skill-core,
+  .kg-network .kg-cv-core { stroke: CanvasText; }
+  .kg-network .kg-label { fill: LinkText; stroke: Canvas; }
+  .kg-network .kg-field-core, .kg-network .kg-project-core { fill: LinkText; }
+}
