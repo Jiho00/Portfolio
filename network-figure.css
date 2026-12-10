@@ -6,7 +6,7 @@
   --cloud-review-reference: #bda5ba;
   --cloud-shared-reference: #c3bad5;
   --cloud-citation-line: #bfb3cb;
-  --cloud-glow-opacity: .8;
+  --cloud-glow-opacity: .40;
   container-type: inline-size;
   width: 100%;
   min-width: 0;
@@ -47,7 +47,7 @@
 }
 
 /* Cluster hue follows the spatial group. Disciplines are recorded separately
-   on each project; references use a quiet neutral around the groups. */
+   on each project; references use a quiet neutral. */
 [data-cluster="assembly"]    { --night-ink: #bb93ff; --day-ink: #7448a1; }
 [data-cluster="instruments"] { --night-ink: #55d9c0; --day-ink: #08786b; }
 [data-cluster="undergraduate"] { --night-ink: #e58bed; --day-ink: #8b398c; }
@@ -61,25 +61,24 @@
 [data-cluster="literature"]  { --night-ink: #b6b5c6; --day-ink: #706c7f; }
 [data-cluster] {
   --cluster-ink: var(--night-ink);
-  --cluster-haze: color-mix(in srgb, var(--cluster-ink) 69%, #121527);
 }
 html[data-theme=light] [data-cluster] {
   --cluster-ink: var(--day-ink);
-  --cluster-haze: color-mix(in srgb, var(--cluster-ink) 63%, #f5f3f6);
 }
 
-.kg-network .cloud-mist, .kg-network .cloud-edges { pointer-events: none; }
-.cloud-haze-ink { stop-color: var(--cluster-haze); }
+.kg-network .cloud-edges { pointer-events: none; }
 .cloud-glow-ink { stop-color: var(--cluster-ink); }
 
 .kg-network .cloud-edge {
   fill: none;
   stroke: var(--cloud-thread);
   stroke-width: .72;
-  opacity: calc(.25 * var(--cloud-thread-density, 1));
+  opacity: .28;
 }
-.kg-network .cloud-edge--span { stroke: var(--cloud-strand); stroke-width: .95; opacity: calc(.37 * var(--cloud-thread-density, 1)); }
-.kg-network .cloud-edge--within { stroke: var(--cluster-ink); stroke-width: .63; opacity: calc(.26 * var(--cloud-thread-density, 1)); }
+.kg-network .cloud-edge--span { stroke: var(--cloud-strand); stroke-width: .8; opacity: .34; }
+.kg-network .cloud-edge--within { stroke: var(--cluster-ink); stroke-width: .78; opacity: .49; }
+
+.kg-network .cloud-edge[data-index-edge] { stroke-width: .58; opacity: .085; }
 
 .kg-network .cloud-node { outline: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .kg-network .cloud-hit { fill: transparent; stroke: none; pointer-events: all; }
@@ -91,14 +90,13 @@ html[data-theme=light] [data-cluster] {
   stroke-width: .44;
   paint-order: stroke fill;
 }
-.kg-network .cloud-node--record .cloud-aura { opacity: .46; }
+.kg-network .cloud-node--record .cloud-aura { opacity: .18; }
 .kg-network .cloud-node--core .cloud-core,
 .kg-network .cloud-node--small-core .cloud-core { fill: var(--cluster-ink); opacity: 1; stroke-width: 1.1; }
 .kg-network .cloud-node--core .cloud-aura,
 .kg-network .cloud-node--small-core .cloud-aura { opacity: var(--cloud-glow-opacity); }
 
 .kg-network .cloud-focus-rim { fill: none; stroke: var(--cloud-active); stroke-width: 1.4; opacity: 0; }
-.kg-network[data-cloud-focused] .cloud-mist { opacity: .88; }
 .kg-network .cloud-edge[data-cloud-muted] { opacity: .07; }
 .kg-network .cloud-node[data-cloud-muted] .cloud-core { opacity: .44; }
 .kg-network .cloud-node[data-cloud-muted] .cloud-aura { opacity: .24; }
@@ -130,15 +128,14 @@ html[data-theme=light] .kg-network {
   --cloud-review-reference: #806679;
   --cloud-shared-reference: #65506e;
   --cloud-citation-line: #8a8098;
-  --cloud-glow-opacity: .65;
+  --cloud-glow-opacity: .27;
 }
 
 .kg-network .cloud-reference-edges { pointer-events: none; }
 .kg-network .cloud-edge--citation {
-  stroke: var(--cloud-citation-line);
-  stroke-width: .56;
-  stroke-dasharray: 4 96;
-  opacity: .12;
+  stroke: var(--cluster-ink, var(--cloud-citation-line));
+  stroke-width: .67;
+  opacity: .26;
 }
 .kg-network .cloud-edge--citation[data-cloud-muted] { opacity: .035; }
 .kg-network .cloud-edge--citation[data-cloud-active] {
@@ -148,23 +145,12 @@ html[data-theme=light] .kg-network {
   opacity: .79;
 }
 .kg-network-svg:has([data-cloud-many-citations]:is([data-cloud-active],[data-cloud-preview]))
-  .cloud-edge--citation[data-cloud-active] {
-  stroke: var(--cloud-citation-line);
-  stroke-dasharray: 8 92;
-  stroke-width: .62;
-  opacity: .29;
-}
-.kg-network-svg:has([data-cloud-many-citations]:is([data-cloud-active],[data-cloud-preview]))
-  .cloud-edge--citation[data-cloud-active][data-cloud-citation-guide] {
-  stroke-dasharray: none;
-  stroke-width: .76;
-  opacity: .33;
-}
+  .cloud-edge--citation[data-cloud-active] { stroke-width: .76; opacity: .45; }
 .kg-network .cloud-reference { color: var(--cloud-literature); }
 .kg-network .cloud-reference--review { color: var(--cloud-review-reference); }
 .kg-network .cloud-reference--shared { color: var(--cloud-shared-reference); }
 .kg-network .cloud-reference circle.cloud-hit { pointer-events: all; }
-.kg-network .cloud-reference-dot { fill: currentColor; opacity: .63; }
+.kg-network .cloud-reference-dot { fill: currentColor; opacity: .76; }
 .kg-network .cloud-reference[data-cloud-muted] .cloud-reference-dot { opacity: .25; }
 .kg-network .cloud-reference[data-cloud-neighbor] .cloud-reference-dot {
   fill: var(--cloud-shared-reference);
@@ -181,13 +167,12 @@ html[data-theme=light] .kg-network {
   paint-order: stroke fill;
   opacity: 1;
 }
-.kg-network[data-hide-glow] :is(.cloud-mist,.cloud-aura) { display: none; }
+.kg-network[data-hide-glow] .cloud-aura { display: none; }
 .kg-network[data-hide-literature] [data-cloud-literature-layer] { display: none; }
 @media (hover: hover) {
   .kg-network .cloud-reference:hover .cloud-reference-dot { fill: var(--cloud-active); r: 2.4px; opacity: 1; }
 }
 @media (forced-colors: active) {
-  .kg-network .cloud-mist { opacity: .26; }
   .kg-network .cloud-edge { stroke: GrayText; }
   .kg-network .cloud-core { fill: LinkText !important; }
   .kg-network .cloud-reference-dot { fill: LinkText !important; }
