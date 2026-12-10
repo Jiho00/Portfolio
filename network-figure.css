@@ -47,9 +47,10 @@
 }
 
 /* Cluster hue follows the spatial group. Disciplines are recorded separately
-   on each project; references use a quiet neutral outside the nine groups. */
+   on each project; references use a quiet neutral around the groups. */
 [data-cluster="assembly"]    { --night-ink: #bb93ff; --day-ink: #7448a1; }
 [data-cluster="instruments"] { --night-ink: #55d9c0; --day-ink: #08786b; }
+[data-cluster="undergraduate"] { --night-ink: #e58bed; --day-ink: #8b398c; }
 [data-cluster="elongin"]     { --night-ink: #ff9380; --day-ink: #b44837; }
 [data-cluster="cells"]       { --night-ink: #91d77d; --day-ink: #487832; }
 [data-cluster="data"]        { --night-ink: #65cbfa; --day-ink: #156e9e; }

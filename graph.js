@@ -486,7 +486,7 @@
     map.addEventListener('pointerleave',() => previewNode(''));
     const searchable = Object.entries(nodes).map(([key,value]) => {
       const c = value.citation || {};
-      const names = [value.label,...[].concat(value.aliases || [])].map(searchText);
+      const names = [value.label].concat(value.aliases || [],value.searchTerms || []).map(searchText);
       const words = [key.split('=')[1],value.kind,...names,c.title,c.authors,c.firstAuthor,c.year,c.journal,c.doi,c.pmid].map(searchText).join(' ');
       return {key,label:value.label,kind:value.kind,names:names.map(n=>n.replaceAll(' ','')),words,compact:words.replaceAll(' ','')};
     });
@@ -508,7 +508,8 @@
       results.append(batch);
     }
     finder.addEventListener('toggle',() => {
-      if (finder.open) {query.value = '';showResults();query.focus();}
+      if (finder.open) {showResults();query.focus();}
+      else query.value = '';
     });
     query.addEventListener('input',showResults);
     query.addEventListener('keydown',e => {

@@ -71,7 +71,7 @@
   column-gap: 10px;
   min-height: 40px;
   padding: 7px 3px 7px 2px;
-  font: 400 0.91rem/1.32 var(--font-sans);
+  font: 500 0.95rem/1.37 var(--font-sans);
   letter-spacing: -0.012em;
   color: var(--kg-text);
   text-decoration: none;
@@ -89,7 +89,7 @@
 .map-inspector .mi-title {
   margin: 0;
   color: var(--kg-text);
-  font: 400 clamp(1.65rem, 2.2vw, 2.15rem)/1.05 var(--font-serif);
+  font: 510 clamp(1.28rem, 1.65vw, 1.6rem)/1.2 var(--font-display);
   letter-spacing: -0.027em;
   overflow-wrap: break-word;
   text-wrap: balance;
@@ -103,11 +103,11 @@
   color: var(--mi-accent);
   font: 400 0.8rem/1.5 var(--font-sans);
 }
-.mi-year { font: 400 0.73rem/1.5 var(--font-mono); }
+.mi-year { font: 400 0.73rem/1.5 var(--font-display); }
 .mi-summary {
   margin: 13px 0 0;
   color: var(--kg-dim);
-  font: 400 0.94rem/1.5 var(--font-sans);
+  font: 400 1rem/1.52 var(--font-sans);
   overflow-wrap: anywhere;
 }
 .map-inspector .mi-case {
@@ -133,7 +133,7 @@
 .map-relations { margin-top: 23px; }
 .map-relations[hidden] { display: none; }
 .map-relations h4 { display: flex; align-items: baseline; gap: 7px; margin-bottom: 8px; }
-.map-relations h4 span { color: var(--kg-dim); font: 400 0.71rem/1.4 var(--font-mono); }
+.map-relations h4 span { color: var(--kg-dim); font: 400 0.71rem/1.4 var(--font-display); }
 .map-relations ul {
   max-height: clamp(205px, 39vh, 425px);
   overflow-y: auto;
@@ -152,7 +152,7 @@
   align-content: center;
   overflow-wrap: anywhere;
 }
-.map-relations .map-relation-verb { color: var(--kg-dim); font: 400 0.71rem/1.3 var(--font-mono); }
+.map-relations .map-relation-verb { color: var(--kg-dim); font: 400 0.8rem/1.4 var(--font-sans); }
 .map-relations .map-relation-label { margin: 0; font: 400 0.91rem/1.3 var(--font-sans); letter-spacing: -0.01em; }
 .map-relations a:focus-visible { outline-offset: -2px; }
 .map-relations a:focus-visible .map-relation-label { text-decoration: underline; text-underline-offset: 3px; }
