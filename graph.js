@@ -9,12 +9,19 @@
     const label = `Switch to ${dark() ? 'light' : 'dark'} theme`;
     themeButton.setAttribute('aria-label', label);
     themeButton.title = label;
-    doc.querySelector('meta[name="theme-color"]').content = dark() ? '#080d1a' : '#f5f3f6';
+    const meta = doc.querySelector('meta[name="theme-color"]');
+    meta.content = meta.dataset[html.dataset.theme];
   }
   describeTheme();
   themeButton.addEventListener('click', () => {
+    html.removeAttribute('data-system-appearance');
     html.dataset.theme = dark() ? 'light' : 'dark';
     try { localStorage.setItem('jiho.portfolio.theme', html.dataset.theme); } catch {}
+    describeTheme();
+  });
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change',event => {
+    if (!html.hasAttribute('data-system-appearance')) return;
+    html.dataset.theme = event.matches ? 'light' : 'dark';
     describeTheme();
   });
   function modified(event) { return event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.button > 0; }
@@ -226,6 +233,8 @@
     function renderPanel() {
       const node = nodes[selected];
       inspector.toggleAttribute('data-active',!!node);
+      map.toggleAttribute('data-node-open',!!node);
+      inspector.scrollTop = 0;
       panelHeading.textContent = node ? node.kind : indexHeading;
       if (node) {
         const template = doc.getElementById('panel-'+selected.replace('=','-'));
